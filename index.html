@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="UTF-8" />
+	<title>A115510328 - surviv.io 槍枝強度表</title>
+	<meta name="description" content="surviv.io 槍枝強度表、SV-98、QBB-97 與 SPAS-12 戰術解析" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+	<link rel="stylesheet" href="fonts/icomoon/style.css">
+	<link rel="stylesheet" href="css/style1.css">
+	<link rel="stylesheet" href="css/style.css">
+	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.1/dist/umd/popper.min.js" integrity="sha384-W8fXfP3gkOKtndU4JGtKDvXbO53Wy8SZCQHczT5FMiiqmQfUpWbYdTil/SxwZgAN" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js" integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/" crossorigin="anonymous"></script>
+	<style>
+		html {
+			scroll-behavior: smooth;
+		}
+		header.container-fluid,
+		.navbar,
+		.navbar .nav-item,
+		.navbar .nav-link,
+		footer.footer-16371,
+		footer.footer-16371 a {
+			position: relative;
+			z-index: 1050;
+			pointer-events: auto !important;
+		}
+		.navbar {
+			width: 100%;
+			max-width: 100%;
+		}
+		h1, h2 {
+			color: #4f9473;
+			text-align: center;
+			margin-top: 18px;
+			margin-bottom: 12px;
+			font-size: 1.75rem;
+			font-weight: bold;
+		}
+		.b1, .b2, .b3 {
+			padding: 0 12px;
+			line-height: 1.7;
+			text-align: justify;
+		}
+		table {
+			width: 100%;
+			margin: 15px 0 35px 0;
+			border-collapse: collapse;
+		}
+		table th {
+			background-color: #7eb3b8;
+			color: #000000;
+			width: 110px;
+			padding: 12px 15px;
+			border-bottom: 1px solid #ffffff;
+			font-weight: normal;
+			text-align: left;
+		}
+		table td {
+			background-color: #eef5f6;
+			padding: 12px 15px;
+			border-bottom: 1px solid #ffffff;
+		}
+		/* Footer #09 樣式微調（搭配 bg-warning） */
+		.footer-16371 {
+			padding: 45px 0;
+			text-align: center;
+		}
+		.footer-16371 .footer-site-logo a {
+			font-size: 1.6rem;
+			font-weight: bold;
+			color: #212529;
+			text-decoration: none;
+		}
+		.footer-16371 .nav-links {
+			list-style: none;
+			padding: 0;
+			margin: 18px 0;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 18px;
+		}
+		.footer-16371 .nav-links li a {
+			color: #212529;
+			text-decoration: none;
+			font-weight: 500;
+		}
+		.footer-16371 .nav-links li a:hover {
+			text-decoration: underline;
+		}
+	</style>
+</head>
+<body>
+	<div id="top"></div>
+
+	<!-- 整條滿版導覽列 -->
+	<div class="container px-0">
+		<header class="container-fluid px-0">
+			<nav class="navbar navbar-expand-lg navbar-light bg-info px-3">
+				<div class="container-fluid">
+					<a class="navbar-brand" href="index.html" onclick="goHomeTop(event)">
+						<img src="images/logo.jpg" width="50" height="50" alt="Logo">
+					</a>
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+					<div class="collapse navbar-collapse" id="navbarScroll">
+						<ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+							<li class="nav-item dropdown">
+								<a class="nav-link dropdown-toggle" href="index.html" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" onclick="goHomeTop(event)">首頁</a>
+								<ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
+									<li><a class="dropdown-item" href="index.html" onclick="goHomeTop(event)">回到最初頁面</a></li>
+									<li><a class="dropdown-item" href="#a1">SV98 強度</a></li>
+									<li><a class="dropdown-item" href="#a2">QBB-97 強度</a></li>
+									<li><a class="dropdown-item" href="#a3">SPAS-12 強度</a></li>
+								</ul>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" id="shopNavLink" aria-current="page" href="shop.html" onclick="goToShop(event)">商品</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" id="contactNavLink" href="contact.html" onclick="goToContact(event)">聯絡</a>
+							</li>
+						</ul>
+						<form class="d-flex" onsubmit="searchWeapon(event)">
+							<input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+							<button class="btn btn-outline-success" type="submit">Search</button>
+						</form>
+					</div>
+				</div>
+			</nav>
+		</header>
+	</div>
+
+	<!-- 輪播圖區 -->
+	<div class="container mt-3">
+		<div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+					<img src="images/surviv1.jpg" class="d-block w-100" alt="SURVIV.IO 實戰畫面 1">
+				</div>
+				<div class="carousel-item">
+					<img src="images/surviv2.webp" class="d-block w-100" alt="SURVIV.IO 武器階級表">
+				</div>
+				<div class="carousel-item">
+					<img src="images/surviv3.jpg" class="d-block w-100" alt="SURVIV.IO 實戰畫面 2">
+				</div>
+			</div>
+			<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Previous</span>
+			</button>
+			<button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Next</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- 區塊 1：SV-98 -->
+	<div class="weapon-section container">
+		<div class="row align-items-center">
+			<div class="col-md-6">
+				<h1 id="a1">surviv.io 槍枝強度表介紹</h1>
+				<p id="b1" class="b1">
+					在 surviv.io 中，槍枝強度會隨著彈道速度、單發傷害、換彈節奏與對槍情境而有所差異。高階強度（如 S / A 級）通常具備高爆發或穩定壓制力，特別適合在中遠距離消耗與決戰圈收尾；以 SV-98 來說，高單發傷害搭配切槍技巧，在單挑與遠程點名時都能展現極高的實戰上限，但遇到貼身亂戰仍需靠副武器或走位補足。
+				</p>
+			</div>
+			<div class="col-md-6 text-center">
+				<img src="images/sv98.png" class="img-fluid" alt="SV-98 強度解析">
+			</div>
+		</div>
+
+		<div class="row align-items-center">
+			<div class="col-md-6">
+				<table>
+					<tr>
+						<th>強度階級</th>
+						<td>S 級（高上限狙擊／切槍核心）</td>
+					</tr>
+					<tr>
+						<th>武器類型</th>
+						<td>7.62mm 栓動式狙擊槍</td>
+					</tr>
+					<tr>
+						<th>實戰評價</th>
+						<td>遠程壓制與點殺能力強，容錯率取決於瞄準與切槍節奏</td>
+					</tr>
+					<tr>
+						<th>推薦搭配</th>
+						<td>
+							散彈槍（如 SPAS-12）或高射速槍枝進行切槍連擊<br>
+							<a href="https://survivio.fandom.com/wiki/SV-98" target="_blank" rel="noopener noreferrer">查看 SV-98 完整資料</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="col-md-6">
+				<div class="p-3 bg-light rounded">
+					<h5 class="mb-2">戰術重點補充</h5>
+					<p class="mb-2 small text-muted">
+						遠距離架槍時善用掩體與走位取消後搖，命中目標後迅速切換副武器補槍，能大幅提升單挑勝率。
+					</p>
+					<a href="https://survivio.fandom.com/wiki/SV-98" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">前往 Wiki 武器頁</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- 區塊 2：QBB-97 -->
+	<div class="weapon-section container">
+		<div class="row align-items-center">
+			<div class="col-md-6">
+				<h2 id="a2">強度解析：QBB-97</h2>
+				<p id="b2" class="b2">
+					在槍枝強度分級中，QBB-97 屬於團戰壓制與持續輸出取向的熱門武器。擁有大彈匣容量的持續火力與不錯的穩定度，在雙排、四排或混戰清場時非常吃香，能有效壓制掩體後方與走位空間；不過在單挑或近身瞬間爆發對槍時，節奏不如狙擊切槍或高傷散彈靈活。
+				</p>
+			</div>
+			<div class="col-md-6 text-center">
+				<img src="images/QBB-97.png" class="img-fluid" alt="QBB-97 強度解析">
+			</div>
+		</div>
+
+		<div class="row align-items-center">
+			<div class="col-md-6">
+				<table>
+					<tr>
+						<th>強度階級</th>
+						<td>A 級（團戰壓制／持續火力型）</td>
+					</tr>
+					<tr>
+						<th>武器類型</th>
+						<td>5.56mm 輕機槍（LMG）</td>
+					</tr>
+					<tr>
+						<th>實戰評價</th>
+						<td>持續火力與掩體壓制表現突出，單人近身對槍較吃虧</td>
+					</tr>
+					<tr>
+						<th>推薦搭配</th>
+						<td>
+							近戰爆發槍枝或手榴彈／煙霧彈控場<br>
+							<a href="https://survivio.fandom.com/zh/wiki/QBB-97" target="_blank" rel="noopener noreferrer">查看 QBB-97 強度分析</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="col-md-6">
+				<div class="p-3 bg-light rounded">
+					<h5 class="mb-2">戰術重點補充</h5>
+					<p class="mb-2 small text-muted">
+						團戰推進時利用高續航火力封鎖敵方走位與掩體，遇到近距離貼身單挑則盡快切換高爆發副武器應對。
+					</p>
+					<a href="https://survivio.fandom.com/zh/wiki/QBB-97" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">前往 Wiki 武器頁</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- 區塊 3：SPAS-12 -->
+	<div class="weapon-section container">
+		<div class="row align-items-center">
+			<div class="col-md-6">
+				<h2 id="a3">強度解析：SPAS-12</h2>
+				<p id="b3" class="b3">
+					在實戰 Meta 中，SPAS-12 憑藉較佳的射程與密集彈丸傷害，成為許多玩家在中近距離與切槍連擊時的高強度選擇。相較於一般近戰散彈，它的有效射程更有彈性，搭配狙擊槍或高單發武器切換使用時，能快速打出高額傷害收掉殘血目標。
+				</p>
+			</div>
+			<div class="col-md-6 text-center">
+				<img src="images/SPAS-12.png" class="img-fluid" alt="SPAS-12 強度解析">
+			</div>
+		</div>
+
+		<div class="row align-items-center">
+			<div class="col-md-6">
+				<table>
+					<tr>
+						<th>強度階級</th>
+						<td>S / A 級（中近戰爆發／切槍搭檔）</td>
+					</tr>
+					<tr>
+						<th>武器類型</th>
+						<td>12 Gauge 泵動式散彈槍</td>
+					</tr>
+					<tr>
+						<th>實戰評價</th>
+						<td>射程與單發密集傷害兼備，適合切槍連擊與掩體peek</td>
+					</tr>
+					<tr>
+						<th>推薦搭配</th>
+						<td>
+							狙擊槍（如 SV-98）或精準步槍進行切槍輸出<br>
+							<a href="https://survivio.fandom.com/wiki/SPAS-12" target="_blank" rel="noopener noreferrer">查看 SPAS-12 完整資料</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="col-md-6">
+				<div class="p-3 bg-light rounded">
+					<h5 class="mb-2">戰術重點補充</h5>
+					<p class="mb-2 small text-muted">
+						中近距離卡掩體探頭打出密集傷害後迅速切槍或拉開距離，搭配狙擊槍連擊能快速壓低對手血線。
+					</p>
+					<a href="https://survivio.fandom.com/wiki/SPAS-12" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">前往 Wiki 武器頁</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- 左邊三行資料連結、右邊 YouTube 影片區 -->
+		<div class="row align-items-center my-4">
+			<div class="col-md-6">
+				<p class="mb-2"><a href="https://survivio.fandom.com/wiki/SV-98" target="_blank" rel="noopener noreferrer">【狙擊核心】SV-98 完整數據與實戰解析</a></p>
+				<p class="mb-2"><a href="https://survivio.fandom.com/zh/wiki/QBB-97" target="_blank" rel="noopener noreferrer">【團戰壓制】QBB-97 輕機槍強度分析</a></p>
+				<p class="mb-0"><a href="https://survivio.fandom.com/wiki/SPAS-12" target="_blank" rel="noopener noreferrer">【切槍首選】SPAS-12 散彈槍射程與傷害資料</a></p>
+			</div>
+			<div class="col-md-6">
+				<div class="ratio ratio-16x9">
+					<iframe
+						src="https://www.youtube.com/embed/x3E0U8wA1as"
+						title="THE BEST GAME OF 50V50 EVER PLAYED || INSANE WORLD RECORD || Lone Survivr Compilation - surviv.io"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+						allowfullscreen
+					></iframe>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer #09 黃底頁尾 -->
+	<div class="container">
+		<footer class="footer-16371 bg-warning container-fluid mt-4">
+			<div class="container">
+				<div class="row justify-content-center">
+					<div class="col-md-9 text-center">
+						<div class="footer-site-logo mb-3">
+							<a href="#" onclick="scrollToTop(event)">SURVIV.IO GUIDE</a>
+						</div>
+						<ul class="nav-links">
+							<li><a href="index.html" onclick="goHomeTop(event)">首頁</a></li>
+							<li><a href="#a1">強度表</a></li>
+							<li><a href="shop.html" onclick="goToShop(event)">商品</a></li>
+							<li><a href="contact.html" onclick="goToContact(event)">聯絡</a></li>
+							<li><a href="#top" onclick="scrollToTop(event)">回到頂部</a></li>
+						</ul>
+						<p class="mb-0 small">&copy; Copyright 2026 A115510328. All Rights Reserved.</p>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	<script>
+		function scrollToTop(event) {
+			event.preventDefault();
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+			document.documentElement.scrollTop = 0;
+			document.body.scrollTop = 0;
+		}
+
+		function goHomeTop(event) {
+			if (event) event.preventDefault();
+			const searchInput = document.getElementById('searchInput');
+			if (searchInput) searchInput.value = '';
+			document.querySelectorAll('.weapon-section').forEach(sec => {
+				sec.style.display = 'block';
+			});
+			if (!window.location.pathname.endsWith('index.html') && window.location.pathname !== '/') {
+				window.location.href = 'index.html';
+				return;
+			}
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+			document.documentElement.scrollTop = 0;
+			document.body.scrollTop = 0;
+		}
+
+		function goToShop(event) {
+			if (event) event.preventDefault();
+			window.location.href = 'shop.html';
+		}
+
+		function goToContact(event) {
+			if (event) event.preventDefault();
+			window.location.href = 'contact.html';
+		}
+
+		function searchWeapon(event) {
+			event.preventDefault();
+			const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+			const sections = document.querySelectorAll('.weapon-section');
+
+			sections.forEach(sec => {
+				const text = sec.innerText.toLowerCase();
+				if (keyword === '' || text.includes(keyword)) {
+					sec.style.display = 'block';
+				} else {
+					sec.style.display = 'none';
+				}
+			});
+		}
+	</script>
+</body>
+</html>
